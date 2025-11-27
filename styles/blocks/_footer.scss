@@ -1,0 +1,182 @@
+@use '../helpers' as *;
+
+.footer {
+    background-color: var(--color-dark);
+    padding-block: rem(150);
+    color: var(--color-light);
+
+    @include tablet {
+        padding-block: rem(90);
+    }
+
+    @include mobile-s {
+        padding-block: rem(70);
+    }
+
+    &__body {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        justify-content: start;
+        align-items: flex-start;
+        column-gap: rem(140);
+
+        @include tablet {
+            column-gap: rem(60);
+        }
+
+        @include mobile {
+            flex-wrap: wrap;
+        }
+
+
+        @include mobile {
+            row-gap: rem(50);
+        }
+
+    }
+
+    &__extra {
+        display: flex;
+        flex-direction: column;
+        gap: rem(30);
+        flex-shrink: 0;
+    }
+
+    &__title {
+        color: var(--color-light);
+        text-transform: uppercase;
+    }
+
+    &__copyright {
+        display: flex;
+        flex-direction: column;
+        gap: rem(30);
+        margin-top: rem(15);
+        opacity: 0.3;
+        color: var(--color-light);
+        font-weight: 400;
+        line-height: rem(20);
+
+        @include fluid-text(17, 15);
+
+        @include mobile {
+            display: none;
+        }
+
+        &-link {
+            text-decoration: none;
+            transition: text-decoration 0.2s ease;
+
+            &:hover,
+            &:focus-visible {
+                text-decoration: underline;
+                outline: none;
+            }
+        }
+
+        &-bottom {
+            flex-direction: row;
+            gap: rem(50);
+            display: flex;
+
+            @include mobile-above {
+                display: none;
+            }
+        }
+    }
+
+    &__menu {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        justify-content: space-between;
+        flex-wrap: nowrap;
+        flex-grow: 1;
+        column-gap: rem(40);
+
+        @include mobile-s {
+            grid-template-columns: 1fr;
+            row-gap: rem(20);
+        }
+    }
+
+    &__menu-column {
+        display: flex;
+        flex-direction: column;
+        gap: rem(30);
+
+        @include mobile-s {
+            gap: 0; // <-- ЗМІНА: прибираємо gap, щоб краще контролювати відступи
+
+            &::after {
+                content: '';
+                width: 100%;
+                border: rem(1) solid var(--color-light);
+                opacity: 0.3;
+                margin-top: rem(16); // <-- ДОДАНО: відступ для лінії-розділювача
+            }
+
+            // ДОДАНО: Логіка для "активного" стану
+            &._active {
+
+                // Показуємо список
+                .footer__menu-list {
+                    display: flex;
+                }
+
+                // Перевертаємо стрілку
+                .footer__menu-main-link::after {
+                    transform: translateY(-50%) rotate(180deg);
+                }
+            }
+        }
+    }
+
+    &__menu-main-link {
+        color: var(--color-light);
+        text-decoration: none;
+
+        @include mobile-s {
+            cursor: pointer; // <-- ДОДАНО: показуємо, що можна клікнути
+            position: relative; // <-- ДОДАНО: для позиціонування стрілки
+            padding-block: rem(16); // <-- ДОДАНО: Збільшуємо висоту для зручності
+
+            // ДОДАНО: Створюємо стрілку "v"
+            &::after {
+                content: url('/icons/footer-icon.svg'); // Можете замінити на символ '›' або фонову картинку
+                font-size: rem(14);
+                font-weight: 700;
+                color: var(--color-light);
+                position: absolute;
+                right: rem(10);
+                top: 50%;
+                transform: translateY(-50%) rotate(0deg); // Початкове положення
+                transition: transform 0.3s ease;
+            }
+        }
+    }
+
+    &__menu-list {
+        display: flex;
+        flex-direction: column;
+        gap: rem(16);
+
+        @include mobile-s {
+            display: none; // <-- ЗМІНА: Ховаємо список за замовчуванням
+            padding-top: rem(16); // Додаємо відступ зверху, коли він відкритий
+        }
+    }
+
+    &__menu-link {
+        text-decoration: none;
+        color: var(--color-light);
+        transition: opacity 0.3s ease, text-decoration 0.3s ease;
+
+        &:hover,
+        &:focus-visible {
+            text-decoration: underline;
+            outline: none;
+        }
+    }
+
+}

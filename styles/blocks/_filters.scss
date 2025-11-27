@@ -1,0 +1,255 @@
+@use '../helpers' as *;
+
+.filters {
+    width: 100%;
+    padding-top: rem(50);
+
+    &__body {
+        display: flex;
+        flex-direction: column;
+        /* Вертикальне розміщення: Верх -> Чіпи */
+        gap: rem(20);
+    }
+
+    /* Верхня частина (Фільтри + Кнопки виду) */
+    &__top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: rem(20);
+    }
+
+    &__row {
+        display: flex;
+        gap: rem(30);
+        align-items: center;
+        flex-wrap: wrap;
+    }
+
+    &__right {
+        display: flex;
+        align-items: center;
+        gap: 30px;
+    }
+
+    /* --- КОНТЕЙНЕР ЧІПІВ --- */
+    &__chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: rem(10);
+        width: 70%;
+        /* На всю ширину під фільтрами */
+        /* Щоб не стрибало, якщо пусто */
+    }
+
+        .filters__selected {
+            display: flex;
+            align-items: center;
+            gap: rem(10); // Space between buttons
+    
+            &__item {
+                /* Button Reset */
+                appearance: none;
+                border: rem(1) solid #e0e0e0;
+                /* Light grey border */
+                background: transparent;
+                cursor: pointer;
+                padding: rem(8);
+                border-radius: rem(4);
+                /* Rounded corners */
+    
+                /* Flex to center the icon */
+                display: flex;
+                align-items: center;
+                justify-content: center;
+    
+                /* Icon Color */
+                color: #333;
+                transition: all 0.3s ease;
+    
+                svg {
+                    display: block;
+                    width: rem(24);
+                    height: rem(24);
+    
+                    /* THIS IS KEY FOR OUTLINE ICONS */
+                    fill: none;
+                    stroke: currentColor;
+                    /* Inherits color from parent */
+                    stroke-width: 2;
+                    /* Thickness of the lines */
+                    stroke-linecap: round;
+                    stroke-linejoin: round;
+                }
+    
+                /* Hover Effect */
+                &:hover {
+                    background-color: #fafafa;
+                    border-color: #ccc;
+                }
+    
+                &.is-active {
+                    background-color: #f2f2f2;
+                    border-color: #d0d0d0;
+                    color: #000;
+                    cursor: default;
+                }
+            }
+        }
+
+    /* --- ФІЛЬТРИ --- */
+    .filter {
+        position: relative;
+
+        &__btn {
+            position: relative;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: rem(10);
+            padding: rem(5) 0;
+
+            svg {
+                fill: none;
+                transition: transform 0.3s ease;
+            }
+        }
+
+        &__dropdown {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            margin-top: rem(10);
+            background: #fff;
+            border: rem(1) solid #ddd;
+            border-radius: rem(6);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+            padding: rem(10);
+            z-index: 100;
+            min-width: rem(220);
+            /* Трохи ширше для чекбоксів */
+
+            &--columns {
+                width: max-content;
+                max-width: 90vw;
+                grid-template-rows: repeat(8, min-content);
+                grid-auto-flow: column;
+                column-gap: rem(30);
+                row-gap: rem(5);
+            }
+
+            /* --- СТИЛІЗАЦІЯ ОПЦІЇ ЯК CHECKBOX --- */
+            .filter__option.checkbox {
+                padding: rem(8) rem(10) rem(8) rem(34);
+                /* Відступ зліва під квадратик */
+                cursor: pointer;
+                border-radius: rem(4);
+                white-space: nowrap;
+                transition: background 0.2s;
+
+                position: relative;
+                user-select: none;
+
+                /* Квадратик чекбокса */
+                &::before {
+                    content: '';
+                    position: absolute;
+                    left: rem(10);
+                    top: 50%;
+                    transform: translateY(-50%);
+                    width: rem(16);
+                    height: rem(16);
+                    border: 1px solid #ccc;
+                    border-radius: rem(3);
+                    background: #fff;
+                    transition: all 0.2s ease;
+                }
+
+                /* Галочка (прихована за замовчуванням) */
+                &::after {
+                    content: '';
+                    position: absolute;
+                    left: rem(14);
+                    /* Центруємо в квадратику */
+                    top: 50%;
+                    width: rem(8);
+                    height: rem(8);
+                    border: solid white;
+                    border-width: 0 2px 2px 0;
+                    transform: translateY(-60%) rotate(45deg) scale(0);
+                    /* Схована */
+                    transition: all 0.2s ease;
+                }
+
+                &:hover {
+                    background: #f2f2f2;
+                }
+
+                /* Стан CHECKED */
+                &.selected {
+
+                    /* Зафарбовуємо квадратик */
+                    &::before {
+                        background: #333;
+                        border-color: #333;
+                    }
+
+                    /* Показуємо галочку */
+                    &::after {
+                        transform: translateY(-60%) rotate(25deg) scale(1);
+                    }
+                }
+            }
+        }
+
+        &.open .filter__dropdown {
+            display: flex;
+            flex-direction: column;
+        }
+
+        &.open .filter__dropdown--columns {
+            display: grid;
+        }
+
+        &.open .filter__btn svg {
+            transform: rotate(180deg);
+        }
+    }
+
+    /* Чіпи */
+    .filter-chip {
+        background: #333;
+        color: white;
+        padding: rem(6) rem(12);
+        border-radius: rem(20);
+        display: flex;
+        align-items: center;
+        gap: rem(8);
+        animation: fadeIn 0.3s ease;
+
+        button {
+            border: none;
+            background: transparent;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+        }
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

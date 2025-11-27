@@ -1,0 +1,28 @@
+@use '../helpers' as *;
+
+.shop-head {
+    background-color: var(--color-beige);
+    padding-block: rem(50);
+
+    @include mobile-s {
+        padding-block: rem(35);
+    }
+
+    &__content {
+        display: flex;
+        justify-content: start;
+        column-gap: rem(60);
+
+        @include tablet {
+            column-gap: rem(50);
+        }
+
+        @include mobile-s {
+            flex-direction: column;
+        }
+
+        &-subtitle {
+            margin-top: rem(15);
+        }
+    }
+}

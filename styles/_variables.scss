@@ -1,0 +1,19 @@
+@use 'helpers' as *;
+
+:root {
+    --color-light: #FDFBF9;
+    --color-dark: #2C2C2C;
+    --color-beige: #F7EDE4;
+    --color-gray: #333333;
+
+    --font-family-base: 'Lato', sans-serif;
+    --font-family-accent: 'Roboto', sans-serif;
+
+    --container-width: #{rem(1218)};
+    --container-padding-x: #{rem(16)};
+
+    --100vw: calc(100vw - var(--scrollbar-width));
+    
+    --transition-duration: 0.2s;
+
+}

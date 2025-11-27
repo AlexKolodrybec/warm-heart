@@ -1,0 +1,42 @@
+@use '../helpers' as *;
+
+.button {
+    @include fluid-text(21, 17);
+    font-weight: 700;
+    display: inline-flex;
+    justify-content: center;
+    width: rem(250);
+    padding: rem(13) rem(24) rem(15) rem(24);
+    color: var(--color-light);
+    background-color: var(--color-dark);
+    border-radius: rem(100);
+
+    
+    box-sizing: border-box;
+    border: rem(1) solid transparent;
+    transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+
+    @include mobile-s {
+        width: rem(230);
+    }
+
+    &:hover {
+        background-color: var(--color-light);
+        color: var(--color-dark);
+        border: rem(1) solid var(--color-dark);
+        border-color: var(--color-dark);
+    }
+
+    &--light {
+        color: var(--color-dark);
+        background-color: var(--color-light);
+        font-weight: 700;
+        
+
+        &:hover {
+            background-color: var(--color-dark);
+            color: var(--color-light);
+            border-color: var(--color-light);
+        }
+    }
+}

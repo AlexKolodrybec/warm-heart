@@ -1,0 +1,99 @@
+@use '../helpers' as *;
+
+.follow-us {
+    padding-block: rem(130);
+
+    @include tablet {
+        padding-block: rem(90);
+    }
+
+    @include mobile-s {
+        padding-block: rem(70);
+    }
+
+    &__body {
+        margin-top: rem(60);
+        display: grid;
+        grid-template-columns: 32% 40% auto;
+        column-gap: rem(30);
+        flex-wrap: nowrap;
+
+        @include tablet {
+            margin-top: rem(50);
+            column-gap: rem(20);
+        }
+
+        @include mobile {
+            grid-template-columns: repeat(2, 1fr);
+            flex-wrap: wrap;
+        }
+
+        @include mobile-s {
+            margin-top: rem(40);
+            grid-template-columns: 1fr;
+        }
+    }
+
+    &__card {
+        &-hide {
+            @include mobile-s {
+                display: none;
+            }
+        }
+    }
+
+    &__image {
+        width: 100%;
+        display: block;
+        border-radius: rem(25);
+
+        &-hide {
+            @include mobile {
+                display: none;
+            }
+        }
+    }
+
+    &__text {
+        margin-top: rem(20);
+
+        @include mobile {
+            margin-top: rem(15);
+        }
+
+        @include mobile-s {
+            margin-top: 0;
+        }
+    }
+
+    &__username {
+
+        @include fluid-text(36, 28);
+        margin-top: rem(5);
+        font-weight: 400;
+
+        @include mobile {
+            display: none;
+        }
+    }
+
+    &__username-hide {
+        display: none;
+
+        @include mobile {
+            &:first-child {
+                display: none;
+            }
+
+            &:last-child {
+                display: block;
+            }
+        }
+
+        @include mobile-s {
+            & {
+                display: block;
+            }
+        }
+    }
+}

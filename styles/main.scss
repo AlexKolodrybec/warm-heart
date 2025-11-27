@@ -1,0 +1,21 @@
+@use 'normalize';
+@use 'fonts';
+@use 'variables';
+@use 'utils';
+@use 'globals';
+
+@use 'blocks/button';
+@use 'blocks/header';
+@use 'blocks/promo';
+@use 'blocks/products-slider';
+@use 'blocks/feature-card';
+@use 'blocks/eco';
+@use 'blocks/follow-us';
+@use 'blocks/subscription';
+@use 'blocks/footer';
+@use 'blocks/soc1als';
+@use 'blocks/mobile-nav';
+@use 'blocks/backdrop';
+@use 'blocks/shop-head';
+@use 'blocks/shop';
+@use 'blocks/filters';

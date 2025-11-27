@@ -1,0 +1,21 @@
+@use '../helpers' as *;
+
+.soc1als {
+
+    &__list {
+        display: flex;
+        gap: rem(30);
+        list-style: none;
+    }
+
+    &__link {
+        width: rem(40);
+        height: rem(40);
+        border-radius: 50%;
+        background-color: var(--color-light);
+        color: var(--color-dark);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+}

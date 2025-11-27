@@ -1,0 +1,82 @@
+@use '../helpers' as *;
+
+.subscription {
+    background-color: var(--color-beige);
+    padding-block: rem(130);
+
+    @include tablet {
+        padding-block: rem(90);
+    }
+
+    @include mobile {
+        padding-block: rem(70);
+    }
+
+    &__body {
+        display: grid;
+        grid-template-columns: 55% auto;
+        gap: rem(60);
+
+        @include tablet {
+            grid-template-columns: 50% auto;
+            gap: rem(50);
+        }
+
+        @include mobile {
+            gap: rem(40);
+            grid-template-columns: 1fr;
+        }
+
+        @include mobile {
+            gap: rem(30);
+        }
+    }
+
+    &__text {
+        display: flex;
+        flex-direction: column;
+        row-gap: rem(30);
+
+        @include mobile-s {
+            row-gap: rem(20);
+        }
+    }
+
+    &__form {
+        display: flex;
+        flex-direction: column;
+        row-gap: rem(45);
+
+        @include tablet {
+            align-self: center;
+        }
+    }
+
+    &__input {
+        background-color: transparent;
+        padding-bottom: rem(16);
+        border: none;
+        border-bottom: 4px solid var(--color-dark);
+
+        @include mobile {
+            width: rem(450);
+        }
+
+        @include mobile-s {
+            width: rem(320);
+        }
+
+        @include mobile-xs {
+            width: 100%;
+        }
+
+        &::placeholder {
+            opacity: 0.3;
+        }
+
+        &:focus {
+            outline: none;
+        }
+    }
+
+}
